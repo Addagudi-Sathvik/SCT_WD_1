@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Navigation Menu</title>
+<style>
+  :root{
+    --bg:#0d0f14;
+    --accent:#c9a96e;
+    --accent-soft:#e8d5b5;
+    --text-light:#f5f5f5;
+    --nav-bg: rgba(13,15,20,0);
+    --nav-bg-scrolled: rgba(13,15,20,0.85);
+    --transition: all 0.35s ease;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Arial, sans-serif;}
+
+  body{
+    background:linear-gradient(160deg, #0d0f14 0%, #15181f 100%);
+    color:var(--text-light);
+    min-height:200vh; /* so you can scroll to test */
+  }
+
+  /* ===== NAVBAR ===== */
+  .navbar{
+    position:fixed;
+    top:0; left:0; right:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 6%;
+    z-index:1000;
+    background:var(--nav-bg);
+    backdrop-filter:blur(0px);
+    transition: var(--transition);
+  }
+
+  .navbar.scrolled{
+    background:var(--nav-bg-scrolled);
+    backdrop-filter:blur(12px);
+    padding:14px 6%;
+    box-shadow:0 4px 24px rgba(0,0,0,0.3);
+    border-bottom:1px solid rgba(201,169,110,0.15);
+  }
+
+  .logo{
+    font-size:1.6rem;
+    font-weight:700;
+    letter-spacing:3px;
+    color:var(--accent);
+    text-transform:uppercase;
+    transition: var(--transition);
+  }
+
+  .navbar.scrolled .logo{
+    font-size:1.4rem;
+  }
+
+  .nav-links{
+    display:flex;
+    gap:40px;
+    list-style:none;
+  }
+
+  .nav-links li a{
+    color:var(--text-light);
+    text-decoration:none;
+    font-size:0.95rem;
+    letter-spacing:1px;
+    font-weight:500;
+    position:relative;
+    padding:6px 2px;
+    transition: var(--transition);
+  }
+
+  .nav-links li a::after{
+    content:'';
+    position:absolute;
+    bottom:-2px; left:0;
+    width:0%; height:2px;
+    background:var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links li a:hover{
+    color:var(--accent-soft);
+  }
+
+  .nav-links li a:hover::after{
+    width:100%;
+  }
+
+  .nav-cta{
+    background:var(--accent);
+    color:#1a1a1a;
+    padding:10px 26px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.9rem;
+    letter-spacing:1px;
+    transition: var(--transition);
+  }
+
+  .nav-cta:hover{
+    background:var(--accent-soft);
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(201,169,110,0.35);
+  }
+
+  .menu-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+    background:none;
+    border:none;
+  }
+
+  .menu-toggle span{
+    width:26px; height:2px;
+    background:var(--text-light);
+    transition: var(--transition);
+    border-radius:2px;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 850px){
+    .nav-links{
+      position:fixed;
+      top:0; right:-100%;
+      height:100vh;
+      width:65%;
+      background:rgba(13,15,20,0.97);
+      backdrop-filter:blur(15px);
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      gap:35px;
+      transition:right 0.4s ease;
+    }
+
+    .nav-links.active{
+      right:0;
+    }
+
+    .nav-cta{
+      display:none;
+    }
+
+    .menu-toggle{
+      display:flex;
+    }
+
+    .menu-toggle.active span:nth-child(1){
+      transform:rotate(45deg) translate(6px,6px);
+    }
+    .menu-toggle.active span:nth-child(2){
+      opacity:0;
+    }
+    .menu-toggle.active span:nth-child(3){
+      transform:rotate(-45deg) translate(6px,-6px);
+    }
+  }
+
+  /* demo content so scroll works */
+  .demo-content{
+    padding:160px 6% 60px;
+    max-width:800px;
+    margin:0 auto;
+    color:#a8a8a8;
+    line-height:1.8;
+  }
+  .demo-content h2{
+    color:var(--accent);
+    margin-bottom:20px;
+  }
+</style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="logo">SkillCraft</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Features</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Get Started</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="demo-content">
+    <h2>Welcome to this Website</h2>
+    <p>SkillCraft Technology is an emerging IT Services and Consulting company focused on empowering students and fresh graduates through industry-oriented internship programs and skill development initiatives. Founded in 2024 and headquartered in Mumbai, Maharashtra, the company aims to bridge the gap between academic learning and real-world industry requirements.
+
+The organization provides remote internship opportunities across multiple domains, including Web Development, Software Development, Data Science, Machine Learning, Cyber Security, Android Development, UI/UX Design, Data Analytics, Product Management, and Digital Marketing. Through project-based learning and hands-on assignments, SkillCraft Technology helps students gain practical exposure to industry-relevant technologies and workflows.
+
+SkillCraft Technology's mission is to enable students to develop technical expertise, enhance problem-solving abilities, build professional portfolios, and improve career readiness through experiential learning. The company emphasizes continuous learning, innovation, collaboration, and skill enhancement to prepare aspiring professionals for the evolving technology landscape.
+
+The internship programs are designed to provide practical experience through real-world tasks, project implementation, mentorship, and portfolio development. Participants gain valuable exposure to modern technologies and development practices while earning verified certificates upon successful completion of their internships.
+
+With a commitment to fostering future technology professionals, SkillCraft Technology continues to create opportunities for students to transform theoretical knowledge into practical skills and advance their careers in the technology industry.</p>
+  </div>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 50){
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      menuToggle.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuToggle.classList.remove('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
